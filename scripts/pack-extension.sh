@@ -45,11 +45,11 @@ if [ -n "${AMO_JWT_ISSUER:-}" ] && [ -n "${AMO_JWT_SECRET:-}" ]; then
     notice "No XPI file: Mozilla did not sign version $version. It signs each version only once."
   fi
 else
-  notice "No XPI file: the secrets AMO_JWT_ISSUER and AMO_JWT_SECRET are not set. README.md explains them."
+  notice "No XPI file: the secrets AMO_JWT_ISSUER and AMO_JWT_SECRET are not set. docs/releases.md explains them."
 fi
 
 if [ -z "${EXTENSION_KEY:-}" ]; then
-  notice "No CRX file: the secret EXTENSION_KEY is not set. README.md explains how to create it."
+  notice "No CRX file: the secret EXTENSION_KEY is not set. docs/releases.md explains how to create it."
   exit 0
 fi
 
