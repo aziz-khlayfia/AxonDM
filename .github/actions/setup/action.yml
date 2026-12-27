@@ -1,0 +1,40 @@
+name: Set up the build tools
+description: Installs Node.js, pnpm, Rust, the Linux libraries, and the frontend packages.
+inputs:
+  target:
+    description: Rust target to build for. Empty means the runner itself.
+    default: ""
+runs:
+  using: composite
+  steps:
+    # Zenity is only a runtime helper, so it is not needed here.
+    - name: Install Linux libraries
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          build-essential curl wget file patchelf rpm xdg-utils \
+          libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev libxdo-dev
+
+    - uses: pnpm/action-setup@v6
+      with:
+        version: 12
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: pnpm
+
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: ${{ inputs.target }}
+
+    - uses: swatinem/rust-cache@v2
+      with:
+        workspaces: src-tauri
+        key: ${{ inputs.target }}
+
+    - name: Install frontend packages
+      shell: bash
+      run: pnpm install --frozen-lockfile

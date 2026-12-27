@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "ru"
+  },
+  "description": {
+    "message": "Отправляет загрузки и видео из браузера в приложение AxonDM."
+  },
+  "contextMenu": {
+    "message": "Отправить медиа или ссылку в AxonDM"
+  },
+  "quality": {
+    "message": "Качество видео"
+  },
+  "hide": {
+    "message": "Скрыть"
+  },
+  "hideHint": {
+    "message": "Скрыть. Видео останется в меню AxonDM."
+  },
+  "sending": {
+    "message": "Отправка…"
+  },
+  "sent": {
+    "message": "Отправлено в AxonDM"
+  },
+  "reloadFirst": {
+    "message": "Сначала обновите эту страницу"
+  },
+  "openFirst": {
+    "message": "Сначала откройте это видео"
+  },
+  "notRunning": {
+    "message": "AxonDM не запущен"
+  },
+  "sendFailed": {
+    "message": "Не удалось отправить видео"
+  },
+  "gone": {
+    "message": "Этого видео больше нет"
+  },
+  "unitMb": {
+    "message": "$1 МБ"
+  },
+  "unitGb": {
+    "message": "$1 ГБ"
+  },
+  "captureSwitch": {
+    "message": "Перехватывать загрузки и видео"
+  },
+  "checkingApp": {
+    "message": "Проверка приложения…"
+  },
+  "connected": {
+    "message": "Приложение подключено"
+  },
+  "appMissing": {
+    "message": "Приложение не запущено"
+  },
+  "updatedTitle": {
+    "message": "AxonDM обновлён"
+  },
+  "updatedText": {
+    "message": "Перезапустите расширение, затем обновите открытые страницы."
+  },
+  "restart": {
+    "message": "Перезапустить расширение"
+  },
+  "offTitle": {
+    "message": "Перехват выключен"
+  },
+  "offText": {
+    "message": "Загрузки остаются в браузере."
+  },
+  "turnOn": {
+    "message": "Включить"
+  },
+  "missingText": {
+    "message": "Откройте приложение на компьютере, чтобы скачивать из браузера."
+  },
+  "checkAgain": {
+    "message": "Проверить снова"
+  },
+  "nothingTitle": {
+    "message": "Здесь нечего перехватывать"
+  },
+  "nothingText": {
+    "message": "Откройте сайт и включите видео."
+  },
+  "siteOffTitle": {
+    "message": "Перехват выключен на $1"
+  },
+  "siteOffText": {
+    "message": "Загрузки с этого сайта остаются в браузере."
+  },
+  "turnOnHere": {
+    "message": "Включить здесь"
+  },
+  "reloadTitle": {
+    "message": "Обновите эту страницу"
+  },
+  "reloadText": {
+    "message": "Она была открыта до того, как AxonDM был готов."
+  },
+  "reload": {
+    "message": "Обновить"
+  },
+  "looking": {
+    "message": "Поиск видео…"
+  },
+  "noVideosTitle": {
+    "message": "Видео пока нет"
+  },
+  "noVideosText": {
+    "message": "Включите видео на этой странице, и оно появится здесь."
+  },
+  "videosTitle": {
+    "message": "Видео на этой странице"
+  },
+  "videoOn": {
+    "message": "Видео на $1"
+  },
+  "downloadName": {
+    "message": "Скачать: $1"
+  },
+  "sentRow": {
+    "message": "Отправлено. Продолжите в приложении."
+  },
+  "signIn": {
+    "message": "Нужен вход в аккаунт. Выберите это в приложении."
+  },
+  "unavailable": {
+    "message": "Нельзя скачать"
+  },
+  "protected": {
+    "message": "Защищено от копирования, скачать нельзя"
+  },
+  "unsure": {
+    "message": "Не удалось проверить. Можно всё равно попробовать."
+  },
+  "checking": {
+    "message": "Проверка…"
+  },
+  "captureOn": {
+    "message": "Перехват на $1"
+  },
+  "offSites": {
+    "message": "Отключённые сайты"
+  },
+  "siteField": {
+    "message": "Сайт для отключения"
+  },
+  "turnOff": {
+    "message": "Отключить"
+  },
+  "turnOnSite": {
+    "message": "Включить: $1"
+  },
+  "downloadVideo": {
+    "message": "Скачать видео"
+  }
+}

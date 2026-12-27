@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "de"
+  },
+  "description": {
+    "message": "Sendet Downloads und Videos aus dem Browser an die App AxonDM."
+  },
+  "contextMenu": {
+    "message": "Medium oder Link an AxonDM senden"
+  },
+  "quality": {
+    "message": "Videoqualität"
+  },
+  "hide": {
+    "message": "Ausblenden"
+  },
+  "hideHint": {
+    "message": "Ausblenden. Das Video bleibt im AxonDM-Menü."
+  },
+  "sending": {
+    "message": "Wird gesendet…"
+  },
+  "sent": {
+    "message": "An AxonDM gesendet"
+  },
+  "reloadFirst": {
+    "message": "Lade zuerst diese Seite neu"
+  },
+  "openFirst": {
+    "message": "Öffne zuerst dieses Video"
+  },
+  "notRunning": {
+    "message": "AxonDM läuft nicht"
+  },
+  "sendFailed": {
+    "message": "Video konnte nicht gesendet werden"
+  },
+  "gone": {
+    "message": "Dieses Video ist nicht mehr da"
+  },
+  "unitMb": {
+    "message": "$1 MB"
+  },
+  "unitGb": {
+    "message": "$1 GB"
+  },
+  "captureSwitch": {
+    "message": "Downloads und Videos erfassen"
+  },
+  "checkingApp": {
+    "message": "App wird geprüft…"
+  },
+  "connected": {
+    "message": "Mit der App verbunden"
+  },
+  "appMissing": {
+    "message": "App läuft nicht"
+  },
+  "updatedTitle": {
+    "message": "AxonDM wurde aktualisiert"
+  },
+  "updatedText": {
+    "message": "Starte die Erweiterung neu und lade dann deine offenen Seiten neu."
+  },
+  "restart": {
+    "message": "Erweiterung neu starten"
+  },
+  "offTitle": {
+    "message": "Erfassung ist aus"
+  },
+  "offText": {
+    "message": "Downloads bleiben in deinem Browser."
+  },
+  "turnOn": {
+    "message": "Einschalten"
+  },
+  "missingText": {
+    "message": "Öffne die Desktop-App, um aus dem Browser herunterzuladen."
+  },
+  "checkAgain": {
+    "message": "Erneut prüfen"
+  },
+  "nothingTitle": {
+    "message": "Hier gibt es nichts zu erfassen"
+  },
+  "nothingText": {
+    "message": "Öffne eine Website und spiele ein Video ab."
+  },
+  "siteOffTitle": {
+    "message": "Erfassung ist aus auf $1"
+  },
+  "siteOffText": {
+    "message": "Downloads von dieser Website bleiben im Browser."
+  },
+  "turnOnHere": {
+    "message": "Hier einschalten"
+  },
+  "reloadTitle": {
+    "message": "Lade diese Seite neu"
+  },
+  "reloadText": {
+    "message": "Sie war schon offen, bevor AxonDM bereit war."
+  },
+  "reload": {
+    "message": "Neu laden"
+  },
+  "looking": {
+    "message": "Suche nach Videos…"
+  },
+  "noVideosTitle": {
+    "message": "Noch keine Videos"
+  },
+  "noVideosText": {
+    "message": "Spiele ein Video auf dieser Seite ab, dann erscheint es hier."
+  },
+  "videosTitle": {
+    "message": "Videos auf dieser Seite"
+  },
+  "videoOn": {
+    "message": "Video auf $1"
+  },
+  "downloadName": {
+    "message": "$1 herunterladen"
+  },
+  "sentRow": {
+    "message": "Gesendet. Weiter geht es in der App."
+  },
+  "signIn": {
+    "message": "Braucht deine Anmeldung. Wähle das in der App aus."
+  },
+  "unavailable": {
+    "message": "Kann nicht heruntergeladen werden"
+  },
+  "protected": {
+    "message": "Kopiergeschützt, kein Download möglich"
+  },
+  "unsure": {
+    "message": "Prüfung nicht möglich. Du kannst es trotzdem versuchen."
+  },
+  "checking": {
+    "message": "Wird geprüft…"
+  },
+  "captureOn": {
+    "message": "Erfassen auf $1"
+  },
+  "offSites": {
+    "message": "Ausgeschaltete Websites"
+  },
+  "siteField": {
+    "message": "Website zum Ausschalten"
+  },
+  "turnOff": {
+    "message": "Ausschalten"
+  },
+  "turnOnSite": {
+    "message": "$1 einschalten"
+  },
+  "downloadVideo": {
+    "message": "Video herunterladen"
+  }
+}

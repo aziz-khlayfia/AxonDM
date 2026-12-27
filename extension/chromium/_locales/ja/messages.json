@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "ja"
+  },
+  "description": {
+    "message": "ブラウザーのダウンロードと動画を AxonDM アプリに送ります。"
+  },
+  "contextMenu": {
+    "message": "メディアまたはリンクを AxonDM に送る"
+  },
+  "quality": {
+    "message": "動画の画質"
+  },
+  "hide": {
+    "message": "隠す"
+  },
+  "hideHint": {
+    "message": "隠す。動画は AxonDM メニューに残ります。"
+  },
+  "sending": {
+    "message": "送信中…"
+  },
+  "sent": {
+    "message": "AxonDM に送信しました"
+  },
+  "reloadFirst": {
+    "message": "先にこのページを再読み込みしてください"
+  },
+  "openFirst": {
+    "message": "先にこの動画を開いてください"
+  },
+  "notRunning": {
+    "message": "AxonDM が起動していません"
+  },
+  "sendFailed": {
+    "message": "動画を送信できませんでした"
+  },
+  "gone": {
+    "message": "この動画はもうありません"
+  },
+  "unitMb": {
+    "message": "$1 MB"
+  },
+  "unitGb": {
+    "message": "$1 GB"
+  },
+  "captureSwitch": {
+    "message": "ダウンロードと動画をキャプチャ"
+  },
+  "checkingApp": {
+    "message": "アプリを確認中…"
+  },
+  "connected": {
+    "message": "アプリに接続済み"
+  },
+  "appMissing": {
+    "message": "アプリが起動していません"
+  },
+  "updatedTitle": {
+    "message": "AxonDM が更新されました"
+  },
+  "updatedText": {
+    "message": "拡張機能を再起動してから、開いているページを再読み込みしてください。"
+  },
+  "restart": {
+    "message": "拡張機能を再起動"
+  },
+  "offTitle": {
+    "message": "キャプチャはオフです"
+  },
+  "offText": {
+    "message": "ダウンロードはブラウザーで行われます。"
+  },
+  "turnOn": {
+    "message": "オンにする"
+  },
+  "missingText": {
+    "message": "ブラウザーからダウンロードするには、デスクトップアプリを開いてください。"
+  },
+  "checkAgain": {
+    "message": "もう一度確認"
+  },
+  "nothingTitle": {
+    "message": "ここにはキャプチャできるものがありません"
+  },
+  "nothingText": {
+    "message": "ウェブサイトを開いて動画を再生してください。"
+  },
+  "siteOffTitle": {
+    "message": "$1 ではキャプチャがオフです"
+  },
+  "siteOffText": {
+    "message": "このサイトのダウンロードはブラウザーで行われます。"
+  },
+  "turnOnHere": {
+    "message": "ここでオンにする"
+  },
+  "reloadTitle": {
+    "message": "このページを再読み込みしてください"
+  },
+  "reloadText": {
+    "message": "AxonDM の準備ができる前に開かれたページです。"
+  },
+  "reload": {
+    "message": "再読み込み"
+  },
+  "looking": {
+    "message": "動画を探しています…"
+  },
+  "noVideosTitle": {
+    "message": "動画はまだありません"
+  },
+  "noVideosText": {
+    "message": "このページで動画を再生すると、ここに表示されます。"
+  },
+  "videosTitle": {
+    "message": "このページの動画"
+  },
+  "videoOn": {
+    "message": "$1 の動画"
+  },
+  "downloadName": {
+    "message": "$1 をダウンロード"
+  },
+  "sentRow": {
+    "message": "送信しました。続きはアプリで行ってください。"
+  },
+  "signIn": {
+    "message": "ログインが必要です。アプリで選択してください。"
+  },
+  "unavailable": {
+    "message": "ダウンロードできません"
+  },
+  "protected": {
+    "message": "コピー防止のためダウンロードできません"
+  },
+  "unsure": {
+    "message": "確認できませんでしたが、試すことはできます。"
+  },
+  "checking": {
+    "message": "確認中…"
+  },
+  "captureOn": {
+    "message": "$1 でキャプチャ"
+  },
+  "offSites": {
+    "message": "オフにしたサイト"
+  },
+  "siteField": {
+    "message": "オフにするサイト"
+  },
+  "turnOff": {
+    "message": "オフにする"
+  },
+  "turnOnSite": {
+    "message": "$1 をオンにする"
+  },
+  "downloadVideo": {
+    "message": "動画をダウンロード"
+  }
+}

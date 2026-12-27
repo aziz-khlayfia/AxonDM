@@ -1,0 +1,62 @@
+/* Sits on top of videos of any brightness, so it is dark in both themes. */
+.axondm-video-banner {
+  position: fixed !important;
+  /* Opens to the left, so the download icon never moves away from the pointer. */
+  display: flex !important;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #1a1d23;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 16%), 0 4px 16px rgb(0 0 0 / 40%);
+  color: #eceef2;
+  font: 500 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  pointer-events: auto !important;
+}
+.axondm-video-banner[hidden] { display: none !important; }
+button, select { height: 32px; border: 0; border-radius: 8px; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #93a1ff; outline-offset: 2px; }
+svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.axondm-download { display: flex; flex-direction: row-reverse; align-items: center; padding: 0 8px; background: #4f60e0; color: #fff; }
+.axondm-download:hover { background: #4353cf; }
+.axondm-download[aria-disabled="true"] { cursor: default; }
+.axondm-label { max-width: 240px; padding: 0 8px 0 4px; overflow: hidden; white-space: nowrap; transition: max-width .2s ease-out, padding .2s ease-out; }
+.axondm-quality-select { padding: 0 6px; background: #242830; }
+.axondm-quality-select:disabled { appearance: none; padding: 0 10px; background: none; color: inherit; opacity: 1; cursor: default; }
+.axondm-quality-select:enabled:hover { background: #2e333d; }
+.axondm-quality-select[hidden] { display: none; }
+/* Our own list instead of the one the system draws. Older browsers keep the system list. */
+@supports (appearance: base-select) {
+  .axondm-quality-select, .axondm-quality-select::picker(select) { appearance: base-select; }
+  .axondm-quality-select { display: inline-flex; align-items: center; gap: 6px; min-height: 0; padding: 0 10px; }
+  .axondm-quality-select::picker-icon { content: ""; width: 6px; height: 6px; margin: -3px 2px 0; border: solid #a3aab8; border-width: 0 2px 2px 0; rotate: 45deg; }
+  .axondm-quality-select:disabled::picker-icon { display: none; }
+  .axondm-quality-select::picker(select) {
+    margin: 6px 0; padding: 4px; border: 1px solid #2e333d; border-radius: 10px;
+    background: #1a1d23; color: #eceef2; box-shadow: 0 12px 40px rgb(0 0 0 / 50%);
+  }
+  option { display: flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 6px; font: 500 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; }
+  option:hover, option:focus-visible { background: #242830; outline: 0; }
+  option:checked { color: #93a1ff; }
+  option::checkmark { order: 1; margin-left: auto; padding-left: 14px; }
+}
+.axondm-close { display: grid; place-items: center; width: 28px; padding: 0; background: none; color: #a3aab8; }
+.axondm-close:hover { background: #2e333d; color: #eceef2; }
+
+/* One icon per state. */
+.axondm-download svg { display: none; }
+[data-state="idle"] .icon-download, [data-state="sending"] .icon-busy,
+[data-state="sent"] .icon-done, [data-state="failed"] .icon-failed { display: block; }
+[data-state="sending"] .icon-busy { animation: axondm-spin .8s linear infinite; }
+[data-state="sent"] .axondm-download { background: #1d6b45; }
+[data-state="failed"] .axondm-download { background: #a5323c; }
+@keyframes axondm-spin { to { rotate: 1turn; } }
+
+/* After a few seconds only the icon stays, until the pointer or keyboard reaches it.
+   An open list keeps it wide; `:is()` lets older browsers skip that part. */
+.compact[data-state="idle"]:not(:hover, :focus-within, :is(:has(select:open))) { opacity: .85; }
+.compact[data-state="idle"]:not(:hover, :focus-within, :is(:has(select:open))) .axondm-label { max-width: 0; padding: 0; }
+.compact[data-state="idle"]:not(:hover, :focus-within, :is(:has(select:open))) :is(.axondm-quality-select, .axondm-close) { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 3s !important; } }

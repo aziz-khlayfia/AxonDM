@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "fr"
+  },
+  "description": {
+    "message": "Envoyez les téléchargements et les vidéos du navigateur vers l’application AxonDM."
+  },
+  "contextMenu": {
+    "message": "Envoyer le média ou le lien à AxonDM"
+  },
+  "quality": {
+    "message": "Qualité de la vidéo"
+  },
+  "hide": {
+    "message": "Masquer"
+  },
+  "hideHint": {
+    "message": "Masquer. La vidéo reste dans le menu AxonDM."
+  },
+  "sending": {
+    "message": "Envoi…"
+  },
+  "sent": {
+    "message": "Envoyé à AxonDM"
+  },
+  "reloadFirst": {
+    "message": "Rechargez d’abord cette page"
+  },
+  "openFirst": {
+    "message": "Ouvrez d’abord cette vidéo"
+  },
+  "notRunning": {
+    "message": "AxonDM n’est pas ouvert"
+  },
+  "sendFailed": {
+    "message": "Impossible d’envoyer la vidéo"
+  },
+  "gone": {
+    "message": "Cette vidéo n’est plus là"
+  },
+  "unitMb": {
+    "message": "$1 Mo"
+  },
+  "unitGb": {
+    "message": "$1 Go"
+  },
+  "captureSwitch": {
+    "message": "Capturer les téléchargements et les vidéos"
+  },
+  "checkingApp": {
+    "message": "Vérification de l’application…"
+  },
+  "connected": {
+    "message": "Connecté à l’application"
+  },
+  "appMissing": {
+    "message": "Application non ouverte"
+  },
+  "updatedTitle": {
+    "message": "AxonDM a été mis à jour"
+  },
+  "updatedText": {
+    "message": "Redémarrez l’extension, puis rechargez vos pages ouvertes."
+  },
+  "restart": {
+    "message": "Redémarrer l’extension"
+  },
+  "offTitle": {
+    "message": "La capture est désactivée"
+  },
+  "offText": {
+    "message": "Les téléchargements restent dans votre navigateur."
+  },
+  "turnOn": {
+    "message": "Activer"
+  },
+  "missingText": {
+    "message": "Ouvrez l’application de bureau pour télécharger depuis votre navigateur."
+  },
+  "checkAgain": {
+    "message": "Vérifier à nouveau"
+  },
+  "nothingTitle": {
+    "message": "Rien à capturer ici"
+  },
+  "nothingText": {
+    "message": "Ouvrez un site web et lancez une vidéo."
+  },
+  "siteOffTitle": {
+    "message": "La capture est désactivée sur $1"
+  },
+  "siteOffText": {
+    "message": "Les téléchargements de ce site restent dans votre navigateur."
+  },
+  "turnOnHere": {
+    "message": "Activer ici"
+  },
+  "reloadTitle": {
+    "message": "Rechargez cette page"
+  },
+  "reloadText": {
+    "message": "Elle était ouverte avant qu’AxonDM soit prêt."
+  },
+  "reload": {
+    "message": "Recharger"
+  },
+  "looking": {
+    "message": "Recherche de vidéos…"
+  },
+  "noVideosTitle": {
+    "message": "Pas encore de vidéos"
+  },
+  "noVideosText": {
+    "message": "Lancez une vidéo sur cette page et elle apparaîtra ici."
+  },
+  "videosTitle": {
+    "message": "Vidéos de cette page"
+  },
+  "videoOn": {
+    "message": "Vidéo sur $1"
+  },
+  "downloadName": {
+    "message": "Télécharger $1"
+  },
+  "sentRow": {
+    "message": "Envoyé. Continuez dans l’application."
+  },
+  "signIn": {
+    "message": "Nécessite votre connexion. Choisissez-la dans l’application."
+  },
+  "unavailable": {
+    "message": "Téléchargement impossible"
+  },
+  "protected": {
+    "message": "Protégée contre la copie, téléchargement impossible"
+  },
+  "unsure": {
+    "message": "Vérification impossible. Vous pouvez quand même essayer."
+  },
+  "checking": {
+    "message": "Vérification…"
+  },
+  "captureOn": {
+    "message": "Capturer sur $1"
+  },
+  "offSites": {
+    "message": "Sites désactivés"
+  },
+  "siteField": {
+    "message": "Site à désactiver"
+  },
+  "turnOff": {
+    "message": "Désactiver"
+  },
+  "turnOnSite": {
+    "message": "Activer $1"
+  },
+  "downloadVideo": {
+    "message": "Télécharger la vidéo"
+  }
+}

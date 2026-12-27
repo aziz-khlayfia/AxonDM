@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "ar-u-nu-latn"
+  },
+  "description": {
+    "message": "أرسل التنزيلات والفيديوهات من متصفحك إلى تطبيق AxonDM."
+  },
+  "contextMenu": {
+    "message": "إرسال الوسائط أو الرابط إلى AxonDM"
+  },
+  "quality": {
+    "message": "جودة الفيديو"
+  },
+  "hide": {
+    "message": "إخفاء"
+  },
+  "hideHint": {
+    "message": "إخفاء. يبقى الفيديو في قائمة AxonDM."
+  },
+  "sending": {
+    "message": "جارٍ الإرسال…"
+  },
+  "sent": {
+    "message": "أُرسل إلى AxonDM"
+  },
+  "reloadFirst": {
+    "message": "أعد تحميل هذه الصفحة أولًا"
+  },
+  "openFirst": {
+    "message": "افتح هذا الفيديو أولًا"
+  },
+  "notRunning": {
+    "message": "تطبيق AxonDM لا يعمل"
+  },
+  "sendFailed": {
+    "message": "تعذر إرسال الفيديو"
+  },
+  "gone": {
+    "message": "لم يعد هذا الفيديو موجودًا"
+  },
+  "unitMb": {
+    "message": "$1 MB"
+  },
+  "unitGb": {
+    "message": "$1 GB"
+  },
+  "captureSwitch": {
+    "message": "التقاط التنزيلات والفيديوهات"
+  },
+  "checkingApp": {
+    "message": "جارٍ التحقق من التطبيق…"
+  },
+  "connected": {
+    "message": "متصل بالتطبيق"
+  },
+  "appMissing": {
+    "message": "التطبيق لا يعمل"
+  },
+  "updatedTitle": {
+    "message": "تم تحديث AxonDM"
+  },
+  "updatedText": {
+    "message": "أعد تشغيل الإضافة، ثم أعد تحميل الصفحات المفتوحة."
+  },
+  "restart": {
+    "message": "إعادة تشغيل الإضافة"
+  },
+  "offTitle": {
+    "message": "الالتقاط متوقف"
+  },
+  "offText": {
+    "message": "تبقى التنزيلات في متصفحك."
+  },
+  "turnOn": {
+    "message": "تشغيل"
+  },
+  "missingText": {
+    "message": "افتح تطبيق سطح المكتب للتنزيل من متصفحك."
+  },
+  "checkAgain": {
+    "message": "التحقق مجددًا"
+  },
+  "nothingTitle": {
+    "message": "لا يوجد ما يمكن التقاطه هنا"
+  },
+  "nothingText": {
+    "message": "افتح موقعًا وشغّل فيديو."
+  },
+  "siteOffTitle": {
+    "message": "الالتقاط متوقف على $1"
+  },
+  "siteOffText": {
+    "message": "تبقى تنزيلات هذا الموقع في متصفحك."
+  },
+  "turnOnHere": {
+    "message": "تشغيل هنا"
+  },
+  "reloadTitle": {
+    "message": "أعد تحميل هذه الصفحة"
+  },
+  "reloadText": {
+    "message": "كانت مفتوحة قبل أن يصبح AxonDM جاهزًا."
+  },
+  "reload": {
+    "message": "إعادة تحميل"
+  },
+  "looking": {
+    "message": "جارٍ البحث عن فيديوهات…"
+  },
+  "noVideosTitle": {
+    "message": "لا توجد فيديوهات بعد"
+  },
+  "noVideosText": {
+    "message": "شغّل فيديو في هذه الصفحة وسيظهر هنا."
+  },
+  "videosTitle": {
+    "message": "الفيديوهات في هذه الصفحة"
+  },
+  "videoOn": {
+    "message": "فيديو على $1"
+  },
+  "downloadName": {
+    "message": "تنزيل $1"
+  },
+  "sentRow": {
+    "message": "أُرسل. تابع في التطبيق."
+  },
+  "signIn": {
+    "message": "يتطلب تسجيل دخولك. اختر ذلك في التطبيق."
+  },
+  "unavailable": {
+    "message": "لا يمكن تنزيله"
+  },
+  "protected": {
+    "message": "محمي من النسخ ولا يمكن تنزيله"
+  },
+  "unsure": {
+    "message": "تعذر التحقق منه. لا يزال بإمكانك المحاولة."
+  },
+  "checking": {
+    "message": "جارٍ التحقق…"
+  },
+  "captureOn": {
+    "message": "الالتقاط على $1"
+  },
+  "offSites": {
+    "message": "المواقع الموقوفة"
+  },
+  "siteField": {
+    "message": "الموقع المراد إيقافه"
+  },
+  "turnOff": {
+    "message": "إيقاف"
+  },
+  "turnOnSite": {
+    "message": "تشغيل $1"
+  },
+  "downloadVideo": {
+    "message": "تنزيل فيديو"
+  }
+}

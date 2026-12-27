@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "zh-CN"
+  },
+  "description": {
+    "message": "将浏览器中的下载和视频发送到 AxonDM 应用。"
+  },
+  "contextMenu": {
+    "message": "将媒体或链接发送到 AxonDM"
+  },
+  "quality": {
+    "message": "视频画质"
+  },
+  "hide": {
+    "message": "隐藏"
+  },
+  "hideHint": {
+    "message": "隐藏。视频仍保留在 AxonDM 菜单中。"
+  },
+  "sending": {
+    "message": "正在发送…"
+  },
+  "sent": {
+    "message": "已发送到 AxonDM"
+  },
+  "reloadFirst": {
+    "message": "请先重新加载此页面"
+  },
+  "openFirst": {
+    "message": "请先打开此视频"
+  },
+  "notRunning": {
+    "message": "AxonDM 未运行"
+  },
+  "sendFailed": {
+    "message": "无法发送视频"
+  },
+  "gone": {
+    "message": "此视频已不存在"
+  },
+  "unitMb": {
+    "message": "$1 MB"
+  },
+  "unitGb": {
+    "message": "$1 GB"
+  },
+  "captureSwitch": {
+    "message": "捕获下载和视频"
+  },
+  "checkingApp": {
+    "message": "正在检查应用…"
+  },
+  "connected": {
+    "message": "已连接到应用"
+  },
+  "appMissing": {
+    "message": "应用未运行"
+  },
+  "updatedTitle": {
+    "message": "AxonDM 已更新"
+  },
+  "updatedText": {
+    "message": "请重启扩展程序，然后重新加载已打开的页面。"
+  },
+  "restart": {
+    "message": "重启扩展程序"
+  },
+  "offTitle": {
+    "message": "捕获已关闭"
+  },
+  "offText": {
+    "message": "下载将留在浏览器中。"
+  },
+  "turnOn": {
+    "message": "开启"
+  },
+  "missingText": {
+    "message": "打开桌面应用，即可从浏览器下载。"
+  },
+  "checkAgain": {
+    "message": "重新检查"
+  },
+  "nothingTitle": {
+    "message": "此处没有可捕获的内容"
+  },
+  "nothingText": {
+    "message": "请打开网站并播放视频。"
+  },
+  "siteOffTitle": {
+    "message": "已在 $1 上关闭捕获"
+  },
+  "siteOffText": {
+    "message": "此网站的下载将留在浏览器中。"
+  },
+  "turnOnHere": {
+    "message": "在此开启"
+  },
+  "reloadTitle": {
+    "message": "请重新加载此页面"
+  },
+  "reloadText": {
+    "message": "此页面在 AxonDM 就绪之前就已打开。"
+  },
+  "reload": {
+    "message": "重新加载"
+  },
+  "looking": {
+    "message": "正在查找视频…"
+  },
+  "noVideosTitle": {
+    "message": "暂无视频"
+  },
+  "noVideosText": {
+    "message": "在此页面播放视频后，视频会显示在这里。"
+  },
+  "videosTitle": {
+    "message": "此页面上的视频"
+  },
+  "videoOn": {
+    "message": "$1 上的视频"
+  },
+  "downloadName": {
+    "message": "下载 $1"
+  },
+  "sentRow": {
+    "message": "已发送，请在应用中继续。"
+  },
+  "signIn": {
+    "message": "需要登录，请在应用中选择。"
+  },
+  "unavailable": {
+    "message": "无法下载"
+  },
+  "protected": {
+    "message": "受版权保护，无法下载"
+  },
+  "unsure": {
+    "message": "无法检查，但仍可尝试。"
+  },
+  "checking": {
+    "message": "正在检查…"
+  },
+  "captureOn": {
+    "message": "在 $1 上捕获"
+  },
+  "offSites": {
+    "message": "已关闭的网站"
+  },
+  "siteField": {
+    "message": "要关闭的网站"
+  },
+  "turnOff": {
+    "message": "关闭"
+  },
+  "turnOnSite": {
+    "message": "开启 $1"
+  },
+  "downloadVideo": {
+    "message": "下载视频"
+  }
+}

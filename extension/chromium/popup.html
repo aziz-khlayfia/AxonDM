@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AxonDM</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" /></svg></span>
+      <div>
+        <h1>AxonDM</h1>
+        <p id="status" role="status" data-state="checking"></p>
+      </div>
+      <input type="checkbox" role="switch" id="power" data-label="captureSwitch" checked />
+    </header>
+
+    <main>
+      <div id="message" hidden>
+        <h2></h2>
+        <p></p>
+        <button type="button"></button>
+      </div>
+      <section id="found" aria-labelledby="found-title" hidden>
+        <h2 id="found-title" data-text="videosTitle"></h2>
+        <ul id="videos"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <label id="site" class="row" hidden>
+        <span id="site-label"></span>
+        <input type="checkbox" role="switch" id="site-switch" />
+      </label>
+      <details>
+        <summary class="row">
+          <span data-text="offSites"></span>
+          <span id="off-count">0</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        </summary>
+        <ul id="off-sites"></ul>
+        <form id="add-site">
+          <input type="text" dir="ltr" data-label="siteField" placeholder="example.com" autocomplete="off" spellcheck="false" />
+          <button type="submit" data-text="turnOff"></button>
+        </form>
+      </details>
+    </footer>
+
+    <template id="video">
+      <li>
+        <span class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg><img alt="" referrerpolicy="no-referrer" hidden /><time></time></span>
+        <span class="about"><b></b><small></small></span>
+        <button type="button" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg></button>
+      </li>
+    </template>
+  </body>
+</html>

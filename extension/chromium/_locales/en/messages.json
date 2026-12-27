@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "en"
+  },
+  "description": {
+    "message": "Send downloads and videos from your browser to the AxonDM app."
+  },
+  "contextMenu": {
+    "message": "Send media or link to AxonDM"
+  },
+  "quality": {
+    "message": "Video quality"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "hideHint": {
+    "message": "Hide. The video stays in the AxonDM menu."
+  },
+  "sending": {
+    "message": "Sending…"
+  },
+  "sent": {
+    "message": "Sent to AxonDM"
+  },
+  "reloadFirst": {
+    "message": "Reload this page first"
+  },
+  "openFirst": {
+    "message": "Open this video first"
+  },
+  "notRunning": {
+    "message": "AxonDM is not running"
+  },
+  "sendFailed": {
+    "message": "Could not send the video"
+  },
+  "gone": {
+    "message": "This video is gone"
+  },
+  "unitMb": {
+    "message": "$1 MB"
+  },
+  "unitGb": {
+    "message": "$1 GB"
+  },
+  "captureSwitch": {
+    "message": "Capture downloads and videos"
+  },
+  "checkingApp": {
+    "message": "Checking the app…"
+  },
+  "connected": {
+    "message": "Connected to the app"
+  },
+  "appMissing": {
+    "message": "App not running"
+  },
+  "updatedTitle": {
+    "message": "AxonDM was updated"
+  },
+  "updatedText": {
+    "message": "Restart the extension, then reload your open pages."
+  },
+  "restart": {
+    "message": "Restart extension"
+  },
+  "offTitle": {
+    "message": "Capture is off"
+  },
+  "offText": {
+    "message": "Downloads stay in your browser."
+  },
+  "turnOn": {
+    "message": "Turn on"
+  },
+  "missingText": {
+    "message": "Open the desktop app to download from your browser."
+  },
+  "checkAgain": {
+    "message": "Check again"
+  },
+  "nothingTitle": {
+    "message": "Nothing to capture here"
+  },
+  "nothingText": {
+    "message": "Open a website and play a video."
+  },
+  "siteOffTitle": {
+    "message": "Capture is off on $1"
+  },
+  "siteOffText": {
+    "message": "Downloads from this site stay in your browser."
+  },
+  "turnOnHere": {
+    "message": "Turn on here"
+  },
+  "reloadTitle": {
+    "message": "Reload this page"
+  },
+  "reloadText": {
+    "message": "It was open before AxonDM was ready."
+  },
+  "reload": {
+    "message": "Reload"
+  },
+  "looking": {
+    "message": "Looking for videos…"
+  },
+  "noVideosTitle": {
+    "message": "No videos yet"
+  },
+  "noVideosText": {
+    "message": "Play a video on this page and it appears here."
+  },
+  "videosTitle": {
+    "message": "Videos on this page"
+  },
+  "videoOn": {
+    "message": "Video on $1"
+  },
+  "downloadName": {
+    "message": "Download $1"
+  },
+  "sentRow": {
+    "message": "Sent. Continue in the app."
+  },
+  "signIn": {
+    "message": "Needs your sign-in. Choose it in the app."
+  },
+  "unavailable": {
+    "message": "Cannot be downloaded"
+  },
+  "protected": {
+    "message": "Copy-protected, cannot be downloaded"
+  },
+  "unsure": {
+    "message": "Could not check it. You can still try."
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "captureOn": {
+    "message": "Capture on $1"
+  },
+  "offSites": {
+    "message": "Sites turned off"
+  },
+  "siteField": {
+    "message": "Site to turn off"
+  },
+  "turnOff": {
+    "message": "Turn off"
+  },
+  "turnOnSite": {
+    "message": "Turn on $1"
+  },
+  "downloadVideo": {
+    "message": "Download video"
+  }
+}

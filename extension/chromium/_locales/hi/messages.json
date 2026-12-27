@@ -1,0 +1,161 @@
+{
+  "languageTag": {
+    "message": "hi-u-nu-latn"
+  },
+  "description": {
+    "message": "ब्राउज़र से डाउनलोड और वीडियो AxonDM ऐप में भेजें।"
+  },
+  "contextMenu": {
+    "message": "मीडिया या लिंक AxonDM को भेजें"
+  },
+  "quality": {
+    "message": "वीडियो क्वालिटी"
+  },
+  "hide": {
+    "message": "छिपाएँ"
+  },
+  "hideHint": {
+    "message": "छिपाएँ। वीडियो AxonDM मेन्यू में बना रहेगा।"
+  },
+  "sending": {
+    "message": "भेजा जा रहा है…"
+  },
+  "sent": {
+    "message": "AxonDM को भेजा गया"
+  },
+  "reloadFirst": {
+    "message": "पहले यह पेज रीलोड करें"
+  },
+  "openFirst": {
+    "message": "पहले यह वीडियो खोलें"
+  },
+  "notRunning": {
+    "message": "AxonDM चालू नहीं है"
+  },
+  "sendFailed": {
+    "message": "वीडियो नहीं भेजा जा सका"
+  },
+  "gone": {
+    "message": "यह वीडियो अब नहीं है"
+  },
+  "unitMb": {
+    "message": "$1 MB"
+  },
+  "unitGb": {
+    "message": "$1 GB"
+  },
+  "captureSwitch": {
+    "message": "डाउनलोड और वीडियो कैप्चर करें"
+  },
+  "checkingApp": {
+    "message": "ऐप जाँचा जा रहा है…"
+  },
+  "connected": {
+    "message": "ऐप से जुड़ा है"
+  },
+  "appMissing": {
+    "message": "ऐप चालू नहीं है"
+  },
+  "updatedTitle": {
+    "message": "AxonDM अपडेट हुआ है"
+  },
+  "updatedText": {
+    "message": "एक्सटेंशन रीस्टार्ट करें, फिर खुले पेज रीलोड करें।"
+  },
+  "restart": {
+    "message": "एक्सटेंशन रीस्टार्ट करें"
+  },
+  "offTitle": {
+    "message": "कैप्चर बंद है"
+  },
+  "offText": {
+    "message": "डाउनलोड आपके ब्राउज़र में ही रहेंगे।"
+  },
+  "turnOn": {
+    "message": "चालू करें"
+  },
+  "missingText": {
+    "message": "ब्राउज़र से डाउनलोड करने के लिए डेस्कटॉप ऐप खोलें।"
+  },
+  "checkAgain": {
+    "message": "फिर जाँचें"
+  },
+  "nothingTitle": {
+    "message": "यहाँ कैप्चर करने को कुछ नहीं है"
+  },
+  "nothingText": {
+    "message": "कोई वेबसाइट खोलें और वीडियो चलाएँ।"
+  },
+  "siteOffTitle": {
+    "message": "$1 पर कैप्चर बंद है"
+  },
+  "siteOffText": {
+    "message": "इस साइट के डाउनलोड आपके ब्राउज़र में ही रहेंगे।"
+  },
+  "turnOnHere": {
+    "message": "यहाँ चालू करें"
+  },
+  "reloadTitle": {
+    "message": "यह पेज रीलोड करें"
+  },
+  "reloadText": {
+    "message": "यह AxonDM के तैयार होने से पहले से खुला था।"
+  },
+  "reload": {
+    "message": "रीलोड करें"
+  },
+  "looking": {
+    "message": "वीडियो खोजे जा रहे हैं…"
+  },
+  "noVideosTitle": {
+    "message": "अभी कोई वीडियो नहीं"
+  },
+  "noVideosText": {
+    "message": "इस पेज पर वीडियो चलाएँ, वह यहाँ दिखेगा।"
+  },
+  "videosTitle": {
+    "message": "इस पेज के वीडियो"
+  },
+  "videoOn": {
+    "message": "$1 पर वीडियो"
+  },
+  "downloadName": {
+    "message": "$1 डाउनलोड करें"
+  },
+  "sentRow": {
+    "message": "भेजा गया। आगे ऐप में जारी रखें।"
+  },
+  "signIn": {
+    "message": "आपका साइन-इन चाहिए। ऐप में इसे चुनें।"
+  },
+  "unavailable": {
+    "message": "डाउनलोड नहीं हो सकता"
+  },
+  "protected": {
+    "message": "कॉपी से सुरक्षित, डाउनलोड नहीं हो सकता"
+  },
+  "unsure": {
+    "message": "जाँच नहीं हो सकी। फिर भी कोशिश कर सकते हैं।"
+  },
+  "checking": {
+    "message": "जाँच जारी है…"
+  },
+  "captureOn": {
+    "message": "$1 पर कैप्चर"
+  },
+  "offSites": {
+    "message": "बंद की गई साइटें"
+  },
+  "siteField": {
+    "message": "बंद करने के लिए साइट"
+  },
+  "turnOff": {
+    "message": "बंद करें"
+  },
+  "turnOnSite": {
+    "message": "$1 चालू करें"
+  },
+  "downloadVideo": {
+    "message": "वीडियो डाउनलोड करें"
+  }
+}

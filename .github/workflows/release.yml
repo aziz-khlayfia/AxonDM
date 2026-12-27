@@ -1,0 +1,206 @@
+name: Release
+
+# Builds a draft release for the version in src-tauri/tauri.conf.json. Nothing is public until
+# you publish the draft. Pushing more commits renews the draft; once a version is published,
+# raise the version to release again.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+      wanted: ${{ steps.version.outputs.wanted }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version src-tauri/tauri.conf.json)
+          tag="app-v$version"
+          # This address knows published releases only, so an existing draft is renewed.
+          status=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/$tag")
+          case "$status" in
+            404) wanted=true ;;
+            200) wanted=false
+                 echo "::warning::$tag is already published. Raise the version in src-tauri/tauri.conf.json to release again." ;;
+            *) echo "::error::Could not check for a published release (HTTP $status)"; exit 1 ;;
+          esac
+          printf '%s\n' "version=$version" "tag=$tag" "wanted=$wanted" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: prepare
+    if: needs.prepare.outputs.wanted == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Check and build the interface
+        run: pnpm check:locales && pnpm build
+      - name: Test the download engine
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+  extension:
+    needs: prepare
+    if: needs.prepare.outputs.wanted == 'true'
+    # Chrome is part of this image; it packs and signs the CRX file.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pack the extension for every browser
+        env:
+          EXTENSION_KEY: ${{ secrets.EXTENSION_KEY }}
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: scripts/pack-extension.sh release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension
+          path: release/
+          if-no-files-found: error
+
+  # Safari only installs extensions that are inside an app, which needs a Mac with Xcode. The app
+  # is an extra: without it the release still has the ZIP file for Safari.
+  safari:
+    needs: prepare
+    if: needs.prepare.outputs.wanted == 'true'
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the Safari app
+        run: scripts/build-safari-app.sh release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: safari
+          path: release/
+          if-no-files-found: error
+
+  app:
+    needs: [prepare, test]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Ubuntu image, so the packages also run on older distributions.
+          - { name: Linux x64, runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu, bundles: "deb,rpm,appimage" }
+          - { name: Linux ARM64, runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, bundles: "deb,rpm,appimage" }
+          - { name: Windows x64, runner: windows-latest, target: x86_64-pc-windows-msvc, bundles: "nsis,msi" }
+          - { name: Windows ARM64, runner: windows-latest, target: aarch64-pc-windows-msvc, bundles: "nsis,msi" }
+          - { name: Windows 32-bit, runner: windows-latest, target: i686-pc-windows-msvc, bundles: "nsis,msi" }
+          - { name: macOS Apple Silicon, runner: macos-latest, target: aarch64-apple-darwin, bundles: dmg }
+          - { name: macOS Intel, runner: macos-latest, target: x86_64-apple-darwin, bundles: dmg }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          target: ${{ matrix.target }}
+
+      # Tauri fails on empty certificate variables, so they are only set when they exist.
+      - name: Choose the macOS signature
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ACCOUNT: ${{ secrets.APPLE_ID }}
+          ACCOUNT_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set_variable() { printf '%s<<END_OF_VALUE\n%s\nEND_OF_VALUE\n' "$1" "$2" >> "$GITHUB_ENV"; }
+          if [ -n "$CERTIFICATE" ]; then
+            set_variable APPLE_CERTIFICATE "$CERTIFICATE"
+            set_variable APPLE_CERTIFICATE_PASSWORD "$CERTIFICATE_PASSWORD"
+            set_variable APPLE_SIGNING_IDENTITY "$IDENTITY"
+            if [ -n "$APPLE_ACCOUNT" ]; then
+              set_variable APPLE_ID "$APPLE_ACCOUNT"
+              set_variable APPLE_PASSWORD "$ACCOUNT_PASSWORD"
+              set_variable APPLE_TEAM_ID "$TEAM"
+            fi
+          else
+            # Apple Silicon refuses programs without any signature, so use a local one.
+            set_variable APPLE_SIGNING_IDENTITY "-"
+          fi
+
+      - name: Build the installers
+        shell: bash
+        run: pnpm tauri build --target "${{ matrix.target }}" --bundles "${{ matrix.bundles }}"
+
+      - name: Collect the installers
+        shell: bash
+        run: |
+          mkdir release
+          find "src-tauri/target/${{ matrix.target }}/release/bundle" -type f \
+            \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.msi' -o -name '*-setup.exe' -o -name '*.dmg' \) \
+            -exec cp {} release/ \;
+          ls -l release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-${{ matrix.target }}
+          path: release/
+          if-no-files-found: error
+
+  # The only job that may change the repository. It runs no project code, and only when every
+  # build worked, so a release is never half complete.
+  publish:
+    needs: [prepare, extension, safari, app]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Create or renew the draft
+        run: |
+          cat > notes.md <<'EOF_NOTES'
+          | System | Download |
+          | --- | --- |
+          | Windows | `x64-setup.exe` for most computers, `arm64` for ARM, `x86` for 32-bit |
+          | macOS 11 or newer | `aarch64.dmg` for Apple Silicon, `x64.dmg` for Intel |
+          | Ubuntu, Debian, Mint | `.deb` |
+          | Fedora, openSUSE | `.rpm` |
+          | Other Linux | `.AppImage` |
+          | Chrome, Edge, Brave, Opera | `AxonDM-chromium` as `.zip`: unpack it, then use **Load unpacked** in `chrome://extensions`. Browsers only accept the `.crx` where they allow extensions from outside their store. |
+          | Firefox 140 or newer | `AxonDM-firefox` as `.xpi`: open it with Firefox. If there is only a `.zip`, load it in `about:debugging` until the next restart. |
+          | Safari 18.4 or newer | `AxonDM-safari` as `.zip`: **Add Temporary Extension** in the Developer settings. `AxonDM-safari-app` holds an unsigned app for developers. |
+
+          `SHA256SUMS` lists the checksums of all files.
+          EOF_NOTES
+          (cd files && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
+          if gh release view "$TAG" --json isDraft --jq .isDraft > draft 2>/dev/null; then
+            # Somebody may have published it while the builds were running.
+            [ "$(cat draft)" = true ] || { echo "::error::$TAG was published in the meantime"; exit 1; }
+            gh release edit "$TAG" --target "$GITHUB_SHA"
+            gh release view "$TAG" --json assets --jq '.assets[].name' | while read -r name; do
+              [ -e "files/$name" ] || gh release delete-asset "$TAG" "$name" --yes
+            done
+            gh release upload "$TAG" files/* --clobber
+          else
+            gh release create "$TAG" files/* --draft --target "$GITHUB_SHA" \
+              --title "AxonDM $VERSION" --notes-file notes.md --generate-notes
+          fi
