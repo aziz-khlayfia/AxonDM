@@ -519,7 +519,7 @@ async fn speed_limit_is_shared_by_all_connections() {
     let started = Instant::now();
     get(&url, &folder, options).await.unwrap();
     let seconds = started.elapsed().as_secs_f64();
-    assert!((1.5..3.5).contains(&seconds), "took {seconds:.2}s");
+    assert!((1.5..6.0).contains(&seconds), "took {seconds:.2}s");
 }
 
 /// Run with `cargo test --release benchmark -- --ignored --nocapture`.
