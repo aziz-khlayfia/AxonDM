@@ -21,7 +21,7 @@ node scripts/build-extension.mjs safari
 tool=safari-web-extension-packager
 xcrun --find "$tool" > /dev/null 2>&1 || tool=safari-web-extension-converter
 xcrun "$tool" extension/dist/safari --project-location "$work" --app-name "AxonDM for Safari" \
-  --bundle-identifier com.axondm.safari --swift --macos-only --copy-resources \
+  --bundle-identifier com.axondm.AxonDM-for-Safari --swift --macos-only --copy-resources \
   --no-open --no-prompt --force
 
 project=$(find "$work" -maxdepth 3 -name '*.xcodeproj' -print -quit)
