@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import { friendlyError } from "../errors";
 import { t } from "../i18n";
 import { displayName, DownloadAction, DownloadItem as Item, StartRequest } from "../models";
+import { sendSystemNotification } from "../notify";
 
 export type Notify = (message: string, tone?: "ok" | "danger") => void;
 
@@ -24,8 +25,11 @@ export function useDownloads({ onNotice }: UseDownloadsOptions) {
     Promise.all([
       listen<Item>("progress-update", ({ payload }) => {
         const known = latest.current.find((x) => x.id === payload.id);
-        if (payload.status === "Completed" && known && known.status !== "Completed")
-          onNotice(t("notice.ready", { name: displayName(payload.name) }), "ok");
+        if (payload.status === "Completed" && known && known.status !== "Completed") {
+          const message = t("notice.ready", { name: displayName(payload.name) });
+          onNotice(message, "ok");
+          void sendSystemNotification("AxonDM", message);
+        }
         setItems((old) => {
           const current = old.find((x) => x.id === payload.id);
           if (!current) return [payload, ...old];
@@ -43,7 +47,9 @@ export function useDownloads({ onNotice }: UseDownloadsOptions) {
       listen<{ id: string; error: string }>("download-error", (e) => {
         const name = latest.current.find((x) => x.id === e.payload.id)?.name;
         // The full reason stays available in the details panel.
-        onNotice(t("notice.failed", { name: displayName(name ?? t("notice.unnamed")) }), "danger");
+        const message = t("notice.failed", { name: displayName(name ?? t("notice.unnamed")) });
+        onNotice(message, "danger");
+        void sendSystemNotification("AxonDM", message);
       }),
     ]).then((handlers) => {
       unlistenAll = handlers;

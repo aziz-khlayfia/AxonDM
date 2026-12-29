@@ -33,6 +33,7 @@ use tauri::{
 pub fn run() {
     tauri::Builder::default()
         .plugin(startup::single_instance())
+        .plugin(tauri_plugin_notification::init())
         .plugin(startup::autostart())
         .manage(Engine::default())
         .setup(|app| {

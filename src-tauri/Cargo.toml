@@ -1,6 +1,6 @@
 [package]
 name = "axondm"
-version = "0.1.0"
+version = "1.1.0"
 description = "Cross-platform download manager"
 authors = ["AxonDM"]
 edition = "2021"
@@ -21,6 +21,7 @@ serde_json = "1"
 sha2 = "0.10"
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-autostart = "2.7"
+tauri-plugin-notification = "2"
 tauri-plugin-single-instance = "2.5"
 tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
 url = "2"

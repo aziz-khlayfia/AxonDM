@@ -57,36 +57,14 @@ jobs:
   extension:
     needs: prepare
     if: needs.prepare.outputs.wanted == 'true'
-    # Chrome is part of this image; it packs and signs the CRX file.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Pack the extension for every browser
-        env:
-          EXTENSION_KEY: ${{ secrets.EXTENSION_KEY }}
-          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
-          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: scripts/pack-extension.sh release
       - uses: actions/upload-artifact@v7
         with:
           name: extension
-          path: release/
-          if-no-files-found: error
-
-  # Safari only installs extensions that are inside an app, which needs a Mac with Xcode. The app
-  # is an extra: without it the release still has the ZIP file for Safari.
-  safari:
-    needs: prepare
-    if: needs.prepare.outputs.wanted == 'true'
-    runs-on: macos-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build the Safari app
-        run: scripts/build-safari-app.sh release
-      - uses: actions/upload-artifact@v7
-        with:
-          name: safari
           path: release/
           if-no-files-found: error
 
@@ -161,7 +139,7 @@ jobs:
   # The only job that may change the repository. It runs no project code, and only when every
   # build worked, so a release is never half complete.
   publish:
-    needs: [prepare, extension, safari, app]
+    needs: [prepare, extension, app]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -185,9 +163,9 @@ jobs:
           | Ubuntu, Debian, Mint | `.deb` |
           | Fedora, openSUSE | `.rpm` |
           | Other Linux | `.AppImage` |
-          | Chrome, Edge, Brave, Opera | `AxonDM-chromium` as `.zip`: unpack it, then use **Load unpacked** in `chrome://extensions`. Browsers only accept the `.crx` where they allow extensions from outside their store. |
-          | Firefox 140 or newer | `AxonDM-firefox` as `.xpi`: open it with Firefox. If there is only a `.zip`, load it in `about:debugging` until the next restart. |
-          | Safari 18.4 or newer | `AxonDM-safari` as `.zip`: **Add Temporary Extension** in the Developer settings. `AxonDM-safari-app` holds an unsigned app for developers. |
+          | Chrome, Edge, Brave, Opera | `AxonDM-chromium` as `.zip`: unpack it, then use **Load unpacked** in `chrome://extensions`. |
+          | Firefox 140 or newer | `AxonDM-firefox` as `.zip`: load `manifest.json` in `about:debugging` until the next restart. |
+          | Safari 18.4 or newer | `AxonDM-safari` as `.zip`: **Add Temporary Extension** in the Developer settings. |
 
           `SHA256SUMS` lists the checksums of all files.
           EOF_NOTES
