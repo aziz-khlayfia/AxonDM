@@ -11,6 +11,7 @@ import { SearchBox } from "./components/SearchBox";
 import { Select } from "./components/Select";
 import { Sidebar } from "./components/Sidebar";
 import { ToolsNotice } from "./components/ToolSetup";
+import { UpdateNotice } from "./components/UpdateNotice";
 import {
   canPause, categoryFolder, DownloadItem, FileCapture, findLinks, inferCategory, initialSettings, isActive, Settings,
   speedLimits, suggestedFilename, VideoCapture, videoCaptureFromUrl,
@@ -19,6 +20,7 @@ import { friendlyError } from "./errors";
 import { currentLanguage, rich, setLanguage, speedStr, t } from "./i18n";
 import { sortOrders, useDownloadFilters } from "./hooks/useDownloadFilters";
 import { Notify, useDownloads } from "./hooks/useDownloads";
+import { useAppUpdate } from "./hooks/useAppUpdate";
 import { useTools } from "./hooks/useTools";
 import { useTransferDetails } from "./hooks/useTransferDetails";
 
@@ -95,6 +97,7 @@ export default function App() {
   const { parts, speeds } = useTransferDetails(items, currentId);
   useTheme(settings.theme);
   const tools = useTools();
+  const appUpdate = useAppUpdate();
   const captureOff = tools.tools?.some((tool) => tool.name === "Browser capture" && !tool.ready);
 
   const current = items.find((item) => item.id === currentId);
@@ -267,6 +270,7 @@ export default function App() {
         </header>
 
         <div className="scroll">
+          <UpdateNotice update={appUpdate} />
           {!toolsHidden && <ToolsNotice tools={tools} onDismiss={() => setToolsHidden(true)} />}
           <DownloadList
             items={visible}
@@ -343,6 +347,7 @@ export default function App() {
         <SettingsDialog
           settings={settings}
           tools={tools}
+          appUpdate={appUpdate}
           onBrowse={browse}
           onClose={() => setDialog(null)}
           onSave={(next) => void saveSettings(next).then((saved) => saved && setDialog(null))}

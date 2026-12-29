@@ -170,7 +170,7 @@ impl Tool {
 }
 
 /// Follow redirects without downloading. These servers sometimes refuse a good address once.
-async fn final_url(url: &str) -> Result<url::Url, String> {
+pub(crate) async fn final_url(url: &str) -> Result<url::Url, String> {
     let mut problem = String::new();
     for attempt in 0..4 {
         if attempt > 0 {
