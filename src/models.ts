@@ -298,6 +298,7 @@ export type ToolStatus = {
   download_size: number | null;
 };
 export type ToolSetup = { downloaded: number; total: number | null; checking: boolean; error?: string };
+export type AppUpdateInfo = { current: string; latest: string | null; url: string | null };
 
 export const categories = ["Video", "Software", "Documents", "Archives", "Other"];
 
@@ -309,9 +310,9 @@ export const initialSettings: Settings = {
   language: "system",
   default_directory: "",
   category_directories: {},
-  theme: "dark",
+  theme: "system",
   close_to_tray: true,
-  start_with_system: false,
+  start_with_system: true,
   connections: 8,
   max_concurrent: 3,
   speed_limit: 0,

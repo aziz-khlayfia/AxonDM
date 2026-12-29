@@ -4,7 +4,9 @@ import { TriangleAlert } from "lucide-react";
 import {
   categories, displayName, DownloadItem, findLinks, Settings, speedLimits, StartRequest, TempFolderInfo,
 } from "../models";
+import { friendlyError } from "../errors";
 import { bytes, languageChoices, nameOf, number, rich, t } from "../i18n";
+import { AppUpdate } from "../hooks/useAppUpdate";
 import { Tools } from "../hooks/useTools";
 import { Dialog, FolderField } from "./Dialog";
 import { Segmented, Select } from "./Select";
@@ -196,12 +198,13 @@ function TempFolderField({ value, onBrowse, onClear }: { value: string; onBrowse
 type SettingsDialogProps = {
   settings: Settings;
   tools: Tools;
+  appUpdate: AppUpdate;
   onBrowse: Browse;
   onClose: () => void;
   onSave: (settings: Settings) => void;
 };
 
-export function SettingsDialog({ settings, tools, onBrowse, onClose, onSave }: SettingsDialogProps) {
+export function SettingsDialog({ settings, tools, appUpdate, onBrowse, onClose, onSave }: SettingsDialogProps) {
   const [draft, setDraft] = useState(settings);
   const change = (part: Partial<Settings>) => setDraft((current) => ({ ...current, ...part }));
   const setCategory = (category: string, path: string) =>
@@ -273,6 +276,34 @@ export function SettingsDialog({ settings, tools, onBrowse, onClose, onSave }: S
       <section>
         <h3>{t("settings.tools")}</h3>
         <ToolList tools={tools} />
+      </section>
+      <section>
+        <h3>{t("settings.about")}</h3>
+        <div className="about-card">
+          <div className="about-info">
+            <b>AxonDM {appUpdate.info?.current ? t("about.version", { version: appUpdate.info.current }) : ""}</b>
+            <small>{t("about.tagline")}</small>
+            {appUpdate.checking ? (
+              <small role="status">{t("update.checking")}</small>
+            ) : appUpdate.error ? (
+              <small className="error" role="status">{t("update.checkFailed", { reason: friendlyError(appUpdate.error) })}</small>
+            ) : appUpdate.info?.latest ? (
+              <small role="status">{t("update.available", { version: appUpdate.info.latest })}</small>
+            ) : appUpdate.checked ? (
+              <small role="status">{t("update.upToDate")}</small>
+            ) : null}
+          </div>
+          <div className="about-actions">
+            <button type="button" className="button" disabled={appUpdate.checking} onClick={() => void appUpdate.check(true)}>
+              {appUpdate.checking ? t("update.checking") : t("update.check")}
+            </button>
+            {appUpdate.info?.latest && (
+              <button type="button" className="button primary" onClick={appUpdate.openRelease}>
+                {t("update.download")}
+              </button>
+            )}
+          </div>
+        </div>
       </section>
     </Dialog>
   );

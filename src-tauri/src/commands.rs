@@ -277,7 +277,8 @@ async fn find_item(engine: &Engine, id: &str) -> Result<Download, String> {
 }
 
 /// Open a path with the default application of the operating system.
-fn open_with_system(path: &Path) -> Result<(), String> {
+pub(crate) fn open_with_system(target: impl AsRef<std::ffi::OsStr>) -> Result<(), String> {
+    let target = target.as_ref();
     let program = if cfg!(target_os = "windows") {
         "explorer"
     } else if cfg!(target_os = "macos") {
@@ -286,9 +287,9 @@ fn open_with_system(path: &Path) -> Result<(), String> {
         "xdg-open"
     };
     let mut child = Command::new(program)
-        .arg(path)
+        .arg(target)
         .spawn()
-        .map_err(|error| format!("Could not open {}: {error}", path.display()))?;
+        .map_err(|error| format!("Could not open {}: {error}", Path::new(target).display()))?;
     // Wait in the background so the helper does not stay behind as a zombie process.
     tauri::async_runtime::spawn(async move { child.wait().await });
     Ok(())

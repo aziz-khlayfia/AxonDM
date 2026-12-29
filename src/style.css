@@ -261,9 +261,9 @@ main { display: flex; flex-direction: column; min-width: 0; min-height: 0; conta
 .dialog.wide { width: min(620px, calc(100vw - 48px)); }
 .dialog::backdrop { background: rgb(8 10 14 / 60%); }
 .dialog form { display: flex; flex-direction: column; max-height: calc(100vh - 50px); }
-.dialog header { display: flex; justify-content: space-between; gap: 16px; padding-block: 18px 14px; padding-inline: 22px 14px; }
+.dialog header { display: flex; justify-content: space-between; gap: 16px; padding-block: 18px 14px; padding-inline: 22px 14px; border-bottom: 1px solid var(--line); }
 .dialog header p { color: var(--muted); overflow-wrap: anywhere; }
-.dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 4px 22px 20px; overflow-y: auto; min-height: 0; }
+.dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px 22px 20px; overflow-y: auto; min-height: 0; }
 .dialog-body > * { min-width: 0; }
 .dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--line); }
 .dialog section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -313,6 +313,13 @@ legend.field-label { margin-bottom: 6px; padding: 0; }
 .scroll > .tools-notice { flex: none; margin-bottom: 12px; }
 .spinner { display: inline-block; width: 12px; height: 12px; margin-inline-end: 8px; vertical-align: -1px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { rotate: 1turn; } }
+
+.about-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: var(--radius); background: var(--bg); }
+.about-info { display: grid; gap: 4px; min-width: 0; }
+.about-info b { font-size: 15px; }
+.about-info small { color: var(--muted); font-size: 13px; }
+.about-info small.error { color: var(--danger); }
+.about-actions { display: flex; align-items: center; gap: 8px; }
 
 .toast-region { position: fixed; z-index: 10; left: 50%; bottom: 62px; translate: -50%; max-width: min(560px, calc(100vw - 48px)); }
 .toast { display: flex; align-items: center; gap: 10px; padding-block: 5px; padding-inline: 16px 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); animation: rise .18s ease-out; }

@@ -1,3 +1,4 @@
+mod app_update;
 mod artifacts;
 mod availability;
 mod bridge;
@@ -41,7 +42,9 @@ pub fn run() {
             std::fs::create_dir_all(&data_dir)?;
             tools::set_managed_directory(app.path().app_local_data_dir()?.join("tools"));
             let state = app.state::<Engine>();
-            let mut settings = std::fs::read(data_dir.join("settings.json"))
+            let settings_path = data_dir.join("settings.json");
+            let first_run = !settings_path.exists();
+            let mut settings = std::fs::read(&settings_path)
                 .ok()
                 .and_then(|v| serde_json::from_slice::<Settings>(&v).ok())
                 .unwrap_or_default();
@@ -50,7 +53,15 @@ pub fn run() {
                     .to_string_lossy()
                     .into_owned();
             }
-            tauri::async_runtime::block_on(state.apply_settings(settings.normalized()));
+            let normalized = settings.normalized();
+            if first_run && !tauri::is_dev() {
+                let _ = startup::set_enabled(app.handle(), normalized.start_with_system);
+                let _ = tauri::async_runtime::block_on(persistence::persist_settings(
+                    app.handle(),
+                    &normalized,
+                ));
+            }
+            tauri::async_runtime::block_on(state.apply_settings(normalized));
             if let Ok(data) = std::fs::read(data_dir.join("downloads.json")) {
                 if let Ok(mut rows) = serde_json::from_slice::<Vec<Download>>(&data) {
                     for row in &mut rows {
@@ -175,6 +186,8 @@ pub fn run() {
             tool_setup::install_tool,
             tool_setup::cancel_tool_setup,
             tool_setup::check_ytdlp_update,
+            app_update::check_app_update,
+            app_update::open_release_page,
             commands::get_parts,
             commands::temp_folder_info,
             commands::choose_download_directory
