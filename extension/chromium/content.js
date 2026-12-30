@@ -28,7 +28,7 @@
   const CHECK_BUDGET_MS = 30000;
   const RESULT_SHOWN_MS = 3000;
   const downloadFile =
-    /\.(?:zip|7z|rar|tar|gz|bz2|xz|exe|msi|dmg|pkg|deb|rpm|iso|pdf|docx?|xlsx?|pptx?|csv|tsv|apk|aab|txt|rtf|odt|ods|odp|json|xml|epub|mobi|psd|ai|sketch|fig|bin|img|jar|war|torrent)(?:$|[?#])/i;
+    /\.(?:zip|7z|rar|tar|gz|bz2|xz|exe|msi|dmg|pkg|deb|rpm|iso|pdf|docx?|xlsx?|pptx?|csv|tsv|apk|aab|txt|rtf|odt|ods|odp|json|xml|epub|mobi|psd|ai|sketch|fig|bin|img|jar|war|torrent|env)(?:$|[?#])/i;
 
   const cleanHttpUrl = (value) => {
     try {
@@ -160,25 +160,29 @@
     }
   };
 
-  const hasDownloadIntent = (element) => {
-    if (!element) return false;
-    if (
-      element.matches(
-        "[download], [data-download-url], [data-download], [data-href]",
-      )
-    )
-      return true;
-    const label = [
-      element.getAttribute("aria-label"),
-      element.getAttribute("title"),
-      element.innerText,
-      element.value,
+  /** Marks of a real download. A label is not one: "Download" often leads to a page. */
+  const DOWNLOAD_MARK = "[download], [data-download-url], [data-download]";
+
+  const isFileUrl = (url) => directMedia.test(url) || downloadFile.test(url);
+
+  /** Address of the file behind a clicked link or button, or "" to let the page handle it. */
+  function clickedFile(anchor, button) {
+    const thisPage = location.href.split("#")[0];
+    const urls = [
+      anchor?.getAttribute("data-download-url"),
+      button?.getAttribute("data-download-url"),
+      anchor?.getAttribute("data-href"),
+      anchor?.href,
+      button?.getAttribute("data-url"),
+      button?.getAttribute("data-href"),
     ]
-      .filter(Boolean)
-      .join(" ")
-      .trim();
-    return /\b(download|save video|save file)\b/i.test(label);
-  };
+      .map(cleanHttpUrl)
+      // A link to "#" only runs a script of the page.
+      .filter((url) => url && url.split("#")[0] !== thisPage);
+    const marked = [anchor, button].some((element) => element?.matches(DOWNLOAD_MARK));
+    const url = (marked ? urls[0] : urls.find(isFileUrl)) || "";
+    return imageResource.test(url) ? "" : url;
+  }
 
   const bannerFor = new WeakMap();
   const sizeObserverFor = new WeakMap();
@@ -1205,58 +1209,27 @@
   document.addEventListener(
     "click",
     (event) => {
-      if (!event.isTrusted) return;
+      if (!event.isTrusted || !bridgeConnected || !shouldRunCapture()) return;
       const target = event.target instanceof Element ? event.target : null;
-      const anchor = target?.closest(
+      // The banner handles its own clicks.
+      if (!target || target.closest("axondm-banner-host")) return;
+      const anchor = target.closest(
         "a[href], a[download], a[data-download-url], a[data-href]",
       );
-      const button = target?.closest(
+      const button = target.closest(
         "button, [role=button], input[type=button], input[type=submit]",
       );
-      const explicit =
-        (anchor && hasDownloadIntent(anchor)) || hasDownloadIntent(button);
-      const href = anchor
-        ? cleanHttpUrl(
-            anchor.href ||
-              anchor.getAttribute("data-download-url") ||
-              anchor.getAttribute("data-href") ||
-              "",
-          )
-        : "";
-      const linkLooksLikeFile =
-        href && (directMedia.test(href) || downloadFile.test(href));
-      if (!explicit && !linkLooksLikeFile) return;
+      const url = clickedFile(anchor, button);
+      if (!url) return;
 
-      const candidate =
-        anchor?.getAttribute("data-download-url") ||
-        anchor?.getAttribute("data-href") ||
-        anchor?.href ||
-        button?.getAttribute("data-download-url") ||
-        button?.getAttribute("data-url") ||
-        button?.getAttribute("data-href") ||
-        button?.closest("form")?.action;
-      const media = document.querySelector("video,audio");
-      const mediaUrl =
-        media instanceof HTMLMediaElement
-          ? cleanHttpUrl(media.currentSrc) || cleanHttpUrl(media.src)
-          : "";
-      const url = cleanHttpUrl(candidate) || (explicit ? mediaUrl : "");
-      if (!url || imageResource.test(url)) return;
-      if (!bridgeConnected) return;
-
-      const suggestedName =
-        anchor?.getAttribute("download") ||
-        button?.getAttribute("download") ||
-        "";
-      const mime =
-        anchor?.getAttribute("type") || button?.getAttribute("type") || "";
-      send(url, suggestedName, mime);
-
-      if (anchor && href && (explicit || linkLooksLikeFile)) {
-        event.preventDefault();
-      } else if (button && explicit) {
-        event.preventDefault();
-      }
+      send(
+        url,
+        anchor?.getAttribute("download") || button?.getAttribute("download") || "",
+        anchor?.getAttribute("type") || "",
+      );
+      // Otherwise the page's own handler could start the same download again.
+      event.preventDefault();
+      event.stopPropagation();
     },
     true,
   );

@@ -26,9 +26,9 @@ Posts that only you or your friends can see need **This video needs my browser s
 
 ## Files
 
-Clicking a download link or button opens a window in the app, where you can change the name and the folder first. AxonDM takes the name from the browser, then from the server, then from the address.
+Clicking a link to a file, or a link or button that the site marks as a download, opens a window in the app, where you can change the name and the folder first. AxonDM takes the name from the browser, then from the server, then from the address.
 
-Downloads that a site starts in another way are caught through the browser's list of downloads. Safari has no such list, so only clicked links and videos are captured there. You can also right-click a link or a video and choose **Send media or link to AxonDM**.
+A button that only says "Download" is left to the site, because it often leads to another page. Downloads that a site starts itself are caught through the browser's list of downloads. Safari has no such list, so only clicked links and videos are captured there. A tiny file may be complete before AxonDM can take it over; it then stays in the browser's download folder. You can also right-click a link or a video and choose **Send media or link to AxonDM**.
 
 Files behind a sign-in cannot be downloaded this way, because AxonDM never copies the cookies of a site. It shows an error instead of saving the sign-in page.
 
