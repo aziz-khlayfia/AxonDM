@@ -616,16 +616,40 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
 });
 
+/** A health answer older than this does not justify holding a download back. */
+const HEALTH_RECENT_MS = 5000;
+/** A file whose last bytes already arrived is still completed shortly after the pause. */
+const PAUSE_SETTLE_MS = 150;
+// Firefox cancels a download to pause it, and cannot resume it without partial data.
+const canPauseSafely = !chrome.runtime.getURL("").startsWith("moz-extension:");
+
+/** Hands a download of the browser to the app; a completed file is never deleted. */
+async function takeOverDownload(item) {
+  const connected =
+    bridgeHealth.connected && Date.now() - bridgeHealth.checkedAt < HEALTH_RECENT_MS;
+  // Paused at once, because a small file is complete before the app answers.
+  const paused =
+    canPauseSafely &&
+    connected &&
+    (await chrome.downloads.pause(item.id).then(
+      () => true,
+      () => false,
+    ));
+  if (paused) await new Promise((resolve) => setTimeout(resolve, PAUSE_SETTLE_MS));
+  const [current] = await chrome.downloads.search({ id: item.id }).catch(() => []);
+  // The browser already has the whole file, so a second copy helps nobody.
+  if (current?.state === "complete") return;
+
+  const filename = (item.filename || "").split(/[\\/]/).pop() || "";
+  const accepted = await capture(item.url, filename, item.mime || "", "browser-download");
+  if (accepted) await chrome.downloads.cancel(item.id).catch(() => {});
+  else if (paused) await chrome.downloads.resume(item.id).catch(() => {});
+}
+
 // Safari has no downloads API; there only clicked links and videos are captured.
 chrome.downloads?.onCreated.addListener((item) => {
   if (!isWebUrl(item.url) || !shouldProcessRequest(item.url)) return;
-  const filename = (item.filename || "").split(/[\\/]/).pop() || "";
-  capture(item.url, filename, item.mime || "", "browser-download").then(
-    (accepted) => {
-      if (accepted)
-        chrome.downloads.cancel(item.id, () => void chrome.runtime.lastError);
-    },
-  );
+  takeOverDownload(item);
 });
 
 chrome.contextMenus.removeAll(() => {
