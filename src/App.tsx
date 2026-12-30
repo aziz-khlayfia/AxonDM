@@ -205,10 +205,19 @@ export default function App() {
   const openPath = (command: string) => (item: DownloadItem) =>
     void invoke(command, { id: item.id }).catch((error) => notify(friendlyError(error), "danger"));
 
+  /** Asks for a folder first; false when the user cancels. */
+  const moveTo = async (ids: string[]) => {
+    const target = await browse();
+    if (!target) return false;
+    await move(ids, target);
+    return true;
+  };
+
   const handlers = {
     onAction: (id: string, kind: Parameters<typeof action>[1]) => void action(id, kind),
     onOpen: openPath("open_download_file"),
     onOpenFolder: openPath("open_download_folder"),
+    onMove: (id: string) => void moveTo([id]),
     onRemove: (ids: string[]) => setDialog({ type: "remove", ids }),
   };
 
@@ -248,10 +257,7 @@ export default function App() {
               <button className="button quiet" onClick={() => setSelection(new Set(visible.map((item) => item.id)))}>{t("action.selectAll")}</button>
               <span className="spacer" />
               <button className="button" disabled={!removable.length} onClick={async () => {
-                const target = await browse();
-                if (!target) return;
-                await move(removable.map((item) => item.id), target);
-                setSelection(new Set());
+                if (await moveTo(removable.map((item) => item.id))) setSelection(new Set());
               }}><FolderInput />{t("action.move")}</button>
               <button className="button danger" disabled={!removable.length} onClick={() => handlers.onRemove(removable.map((item) => item.id))}><Trash2 />{t("action.remove")}</button>
               <button className="icon-button" aria-label={t("toolbar.clearSelection")} title={t("toolbar.clearSelection")} onClick={() => setSelection(new Set())}><X /></button>

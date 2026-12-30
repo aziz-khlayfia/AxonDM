@@ -46,4 +46,4 @@ The extension looks at the addresses and types of media that a page loads. It do
 
 ## After an update
 
-Browsers keep running the old extension until it restarts. The menu then says **AxonDM was updated**: choose **Restart extension** and reload your open pages. For Firefox and Safari, run `pnpm extension` first.
+Browsers keep running the old extension until it restarts. The menu then says **AxonDM was updated**: choose **Restart extension** and reload your open pages. If you use the ZIP file from a release, first replace the files in its folder with those of the new ZIP file. If you use the source code with Firefox or Safari, run `pnpm extension` first.
