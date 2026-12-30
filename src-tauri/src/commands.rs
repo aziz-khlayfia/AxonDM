@@ -451,7 +451,7 @@ pub(crate) async fn choose_download_directory(title: String) -> Result<Option<St
     #[cfg(target_os = "windows")]
     {
         let script = "Add-Type -AssemblyName System.Windows.Forms; $dialog = New-Object System.Windows.Forms.FolderBrowserDialog; $dialog.Description = $env:AXONDM_DIALOG_TITLE; $dialog.ShowNewFolderButton = $true; if ($dialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { $dialog.SelectedPath }";
-        let output = Command::new("powershell.exe")
+        let output = crate::process::command("powershell.exe")
             .args(["-NoProfile", "-STA", "-Command", script])
             .env("AXONDM_DIALOG_TITLE", &title)
             .output()

@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useRef } from "react";
 import {
-  ChevronsUp, FileInput, FolderOpen, MoreHorizontal, Pause, Play, RotateCw, Trash2, X,
+  ChevronsUp, FileInput, FolderInput, FolderOpen, MoreHorizontal, Pause, Play, RotateCw, Trash2, X,
 } from "lucide-react";
 import {
   canPause, canResume, createdAt, displayName, DownloadAction, DownloadItem, hostOf, isActive, progressPercent,
@@ -36,6 +36,7 @@ export type ItemHandlers = {
   onAction: (id: string, action: DownloadAction) => void;
   onOpen: (item: DownloadItem) => void;
   onOpenFolder: (item: DownloadItem) => void;
+  onMove: (id: string) => void;
   onRemove: (ids: string[]) => void;
 };
 
@@ -141,6 +142,7 @@ function DownloadRow({ item, selected, current, menuOpen, onMenu, onToggle, onSh
             <div className="menu-list" role="menu">
               {item.status === "Queued" && menuItem(t("action.startNext"), <ChevronsUp />, () => handlers.onAction(item.id, "prioritize"))}
               {menuItem(t("action.openFolder"), <FolderOpen />, () => handlers.onOpenFolder(item))}
+              {!isActive(item.status) && menuItem(t("action.move"), <FolderInput />, () => handlers.onMove(item.id))}
               {(isActive(item.status) || item.status === "Paused") && menuItem(t("action.stop"), <X />, () => handlers.onAction(item.id, "stop"), true)}
               {!isActive(item.status) && menuItem(t("action.remove"), <Trash2 />, () => handlers.onRemove([item.id]), true)}
             </div>
